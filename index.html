@@ -4,68 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OASIS FAN MAGAZINE</title>
-    <!-- 구글 폰트 불러오기: 제목용(Playfair), 본문용(Noto Serif), 레이블용(Oswald) -->
+    <!-- 뭔가 뭔가 느낌이 전혀 안 살아서 ai한테 부탁해서
+     구글 폰트 불러오기: 제목용(Playfair), 본문용(Noto Serif), 레이블용(Oswald) -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Noto+Serif+KR:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        /* CSS 변수 설정: 공통적으로 사용할 색상과 값을 미리 정의 (스마트한 var 활용법) */
+        /* CSS 변수 설정:미리 그냥 나중에 쓸것들 다아 정해버리깅*/
         :root {
-            --point-color: #d32f2f; /* 오아시스의 상징적인 레드 */
-            --text-color: #1a1a1a;  /* 기본 텍스트 색상 */
-            --border-color: #222;   /* 테두리 및 구분선 색상 */
-            --side-bg: #fdfaf5;     /* 사이드바의 빈티지 종이색 */
+            --point-color: #d32f2f; 
+            --text-color: #1a1a1a;  
+            --border-color: #222;   
+            --side-bg: #fdfaf5;   
         }
 
-        /* 전체 초기화: 여백 제거 및 박스 모델 설정 */
+       
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* body 설정: 전체 배경에 앨범 커버 느낌의 이미지 적용 */
+       
         body {
-            font-family: 'Noto Serif KR', serif;
-            /* 배경 이미지와 어두운 오버레이 레이어를 겹쳐서 가독성 확보 */
+            font-family: 'Noto Serif KR', serif;/*위에서 가져온 폰트임 ㅇㅇ*/
             background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1600&fit=crop');
-            background-attachment: fixed; /* 스크롤 시 배경 고정 (고급스러운 효과) */
-            background-size: cover;      /* 화면에 꽉 차게 조절 */
+            background-attachment: fixed; 
+            background-size: cover;      
             background-position: center;
             color: var(--text-color);
             padding: 60px 20px;
-            line-height: 1.6;
+            line-height: 1.6;/*글자 간격이랑 줄 간격 좀 넉넉하게 해서 잡지 느낌 나게함 ㅇㅇ*/
         }
 
-        /* 매거진 전체 레이아웃: CSS Grid 활용 (2차원 레이아웃의 끝판왕) */
-        .magazine-layout {
+       
+        .magazine-layout {/*전체 배경 위에 잡지 배경을 위해서 쓴거라고 생각하면 됨 ㅇㅇ*/
             max-width: 1200px;
             margin: 0 auto;
             border: 4px solid var(--border-color);
             display: grid;
-            /* TODO 1: 전체 레이아웃을 1:2:1 비율의 3단으로 나눔 */
-            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-columns: 1fr 2fr 1fr;/*사이드, 메인, 사이드로 나눠서 그리드 설정한거임*/
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             background-color: var(--side-bg);
-            /* 종이 질감 텍스처 배경 추가 */
-            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
-            overflow: hidden; /* 자식 요소가 삐져나오지 않게 함 */
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');/*이걸로 약간 빈티지한 종이 질감 느낌 줌 ㅇㅇ*/
+            overflow: hidden; 
         }
 
-        /* 헤더 섹션: Grid의 grid-column을 활용해 전체 너비 차지 */
+       
         header {
-            /* TODO 2: 첫 번째 칸부터 마지막 칸까지 전체 확장 */
-            grid-column: 1 / -1;
+            grid-column: 1 / -1;/*헤더는 전체 열을 차지하도록 설정한거 처음 1부터 -1까지 ㅇㅇ*/
             text-align: center;
             border-bottom: 4px solid var(--border-color);
-            padding: 50px 20px;
-            background-color: var(--side-bg);
+            padding: 60px 20px;
+            background-image: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
         }
 
-        /* 매거진 제목 애니메이션: @keyframes 활용 */
+       
         header h1 {
             font-family: 'Playfair Display', serif;
             font-size: 5.5rem;
-            font-weight: 900;
+            font-weight: 900;/*글자 사이 간격을 좀 더 좁게 해서 제목이 더 강렬하게 보이도록 함 ㅇㅇ*/
             letter-spacing: -3px;
             color: var(--text-color);
-            display: inline-block;
-            /* 제목이 위아래로 둥둥 뜨는 효과 적용 */
+            display: inline-block;/*그냥 이거는 다른 효과들을 적용하기 위해서 인라인 블록으로 설정한거라고 생각하기*/
             animation: float-title 3s ease-in-out infinite;
+            text-shadow: 2px 2px 10px rgba(255,255,255,0.8);
         }
 
         header h1 span {
@@ -80,19 +80,21 @@
             margin-top: 10px;
             text-transform: uppercase;
             font-weight: 700;
+            background: rgba(255,255,255,0.6);
+            display: inline-block;
+            padding: 2px 10px;
         }
 
-        /* 티커(Ticker): 흐르는 텍스트 효과 */
+      
         .ticker-wrap {
             grid-column: 1 / -1;
-            overflow: hidden; /* 넘치는 텍스트 숨김 */
+            overflow: hidden; 
             background: var(--border-color);
             color: #fff;
-            padding: 14px 0;
+            padding: 14px 0;/*공간 두께 지정한거*/
             border-bottom: 4px solid var(--border-color);
         }
 
-        /* TODO 5: 텍스트가 왼쪽으로 무한히 흐르는 애니메이션 */
         .ticker-move {
             display: inline-block;
             white-space: nowrap;
@@ -101,23 +103,22 @@
             animation: slide-left 25s linear infinite;
         }
 
-        /* 사이드바(aside) 공통 설정 */
+      
         aside {
             padding: 30px 20px;
-            background-color: var(--side-bg);
+            background-color: var(--side-bg); 
             z-index: 2;
         }
 
         aside h2 {
             font-family: 'Oswald', sans-serif;
             font-size: 1.4rem;
-            border-bottom: 3px solid var(--point-color);
+            border-bottom: 3px solid var(--point-color);/*제목 밑에 포인트 컬러로 밑줄 넣어서 뭔가 나눈듯한 느낌 주는거 함*/
             margin-bottom: 20px;
             padding-bottom: 8px;
             text-transform: uppercase;
         }
 
-        /* 프로필 박스: 호버 시 살짝 커지는 효과 (Transition 활용) */
         .profile-box {
             background: rgba(255,255,255,0.6);
             padding: 20px;
@@ -131,7 +132,6 @@
             transform: scale(1.02);
         }
 
-        /* 명언 박스: 호버 시 배경이 투명해지는 효과 */
         .quote-box {
             font-style: italic;
             border-left: 5px solid var(--point-color);
@@ -139,11 +139,9 @@
             background: rgba(0,0,0,0.03);
             font-size: 1rem;
             margin-bottom: 30px;
-            /* TODO 4: 변화가 부드럽게 일어나도록 transition 설정 */
             transition: all 0.4s ease;
         }
 
-        /* 호버 시 배경 투명화 및 오른쪽 이동 효과 */
         .quote-box:hover {
             background-color: transparent;
             color: var(--point-color);
@@ -152,29 +150,25 @@
             transform: translateX(10px);
         }
 
-        /* 메인 콘텐츠 영역: 공연장 테마 배경 적용 */
-        main {
+       
+        main {/*메인 컨텐츠 영역 스타일링한거 main부분에다가 백그라운드 이미지 설정하면은 또 다르게 이미지를 설정할수가 있더라고요 개꿀띠*/
             padding: 40px 30px;
             position: relative;
-            /* 어두운 그라데이션과 공연장 이미지를 겹쳐서 분위기 조성 */
             background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=800&fit=crop');
             background-size: cover;
             background-position: center;
-            color: #fff; /* 어두운 배경이므로 글자색은 흰색 */
+            color: #fff; 
             border-left: 2px solid var(--border-color);
             border-right: 2px solid var(--border-color);
-            box-shadow: inset 0 0 50px rgba(0,0,0,0.5); /* 안쪽 그림자로 깊이감 부여 */
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5); 
         }
 
-        /* 기사 카드 그리드 배치 */
-        .article-grid {
-            /* TODO 3: 내부 기사 카드를 2단으로 배치 */
+        .article-grid {/*비율 나눠줌 */
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
         }
 
-        /* 기사 카드 스타일 및 호버 애니메이션 */
         .magic-card {
             padding-bottom: 30px;
             border-bottom: 1px solid rgba(255,255,255,0.2);
@@ -182,30 +176,24 @@
         }
 
         .magic-card:hover {
-            transform: translateY(-10px); /* 위로 살짝 떠오름 */
+            transform: translateY(-10px); 
         }
-        .magic-card p:hover{
-            transfrom:(scale(1.05)); /* 글자도 살짝 커짐 */
-        }
-        
 
         .magic-card img {
             width: 100%;
             height: 200px;
             object-fit: cover;
             margin-bottom: 18px;
-            border: 3px solid #fff; /* 사진 액자 느낌의 테두리 */
+            border: 3px solid #fff; 
             box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
 
         .magic-card h3 {
             font-size: 1.2rem;
             line-height: 1.4;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* 어두운 배경에서 글자 강조 */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
         }
-        
 
-        /* 뱃지 애니메이션: @keyframes 활용 */
         .badge-new {
             display: inline-block;
             background: var(--point-color);
@@ -215,23 +203,19 @@
             font-weight: bold;
             border-radius: 20px;
             margin-bottom: 15px;
-            /* TODO 6: 뱃지가 깜빡이고 커지는 효과 적용 */
             animation: blink-badge 1.5s ease-in-out infinite;
         }
 
-        /* 광고 박스: 호버 시 회전 효과 */
         .ad-box {
             background: #1a1a1a;
             color: #fff;
             height: 250px;
-            /* Flexbox를 활용한 정중앙 정렬 */
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
             font-family: 'Oswald', sans-serif;
-            /* cubic-bezier를 사용해 튕기는 듯한 역동적인 회전 효과 */
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
             border: 2px solid #444;
@@ -239,11 +223,10 @@
 
         .ad-box:hover {
             background: var(--point-color);
-            transform: rotate(-5deg) scale(1.05); /* 살짝 회전하며 커짐 */
+            transform: rotate(-5deg) scale(1.05); 
             box-shadow: 0 10px 20px rgba(0,0,0,0.3);
         }
 
-        /* 트랙 리스트 스타일 및 애니메이션 */
         .track-list {
             list-style: none;
         }
@@ -253,68 +236,51 @@
             border-bottom: 1px dashed #ccc;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.3s ease;                        
         }
 
-        /* 호버 시 배경색이 채워지는 애니메이션 적용 */
         .track-list li:hover {
             color: #fff;
             animation: track-highlight 0.5s forwards;
         }
 
-        /* --- 애니메이션 정의 모음 (@keyframes) --- */
-
-        /* 1. 제목 둥둥 뜨기 효과 */
-        @keyframes float-title {
+        
+        @keyframes float-title {/*제목이 살짝 떠 있는 듯한 효과를 주게 하는거 두웅 두웅*/
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-20px); }
         }
 
-        /* 2. 티커 왼쪽 흐르기 효과 */
-        @keyframes slide-left {
+        @keyframes slide-left {/*뉴스 티커가 왼쪽으로 쭈우욱 가게 하는거어*/
             0% { transform: translateX(100%); }
             100% { transform: translateX(-100%); }
         }
 
-        /* 3. 뱃지 깜빡임 및 크기 변화 효과 */
         @keyframes blink-badge {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.7; transform: scale(1.1); }
         }
 
-        /* 4. 리스트 배경 하이라이트 효과 */
-        @keyframes track-highlight {
+        @keyframes track-highlight {/*트랙 리스트 항목이 하이라이트 되는 효과를 주는거ㅇㅇ*/
             0% { background-color: transparent; }
             100% { background-color: var(--point-color); padding-left: 25px; }
         }
 
-        /* 반응형 레이아웃: 화면 폭이 좁아질 때 (Media Query) */
-        @media (max-width: 900px) {
-            .magazine-layout { 
-                grid-template-columns: 1fr; /* 3단에서 1단으로 변경 */
-            }
-            main { 
-                border: none; 
-                padding: 40px 20px; 
-            }
-            .article-grid { 
-                grid-template-columns: 1fr; /* 기사 카드도 1단으로 변경 */
-            }
+        @media (max-width: 900px) {/*이건 솔직히 그냥 모바일 대응으로 밖에 기억안남..*/
+            .magazine-layout { grid-template-columns: 1fr; }
+            main { border: none; padding: 40px 20px; }
+            .article-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 전체 매거진 레이아웃 컨테이너 -->
     <div class="magazine-layout">
 
-        <!-- 헤더 영역: 매거진 이름 및 슬로건 -->
         <header>
             <h1><span>O</span>ASIS</h1>
             <p>Little by Little — Forever & Always</p>
         </header>
 
-        <!-- 티커 영역: 흐르는 뉴스레터 -->
         <div class="ticker-wrap">
             <div class="ticker-move">
                 🎸 [NEWS] Oasis 2025 Reunion Tour Sold Out! &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
@@ -324,7 +290,6 @@
             </div>
         </div>
 
-        <!-- 왼쪽 사이드바: 프로필 및 명언 -->
         <aside>
             <h2>Profile</h2>
             <div class="profile-box">
@@ -346,12 +311,10 @@
             </div>
         </aside>
 
-        <!-- 중앙 메인 콘텐츠 영역: 기사 카드 그리드 -->
         <main>
             <div class="article-grid">
-                <!-- 기사 카드 1 -->
                 <article class="magic-card">
-                    <span class="badge-new">NEW</span>
+                    <span class="badge-new">Banger</span>
                     <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?w=600&fit=crop" alt="Little by Little">
                     <h3>Little by Little: 삶에 대한 가장 솔직한 고백</h3>
                     <p>
@@ -360,9 +323,8 @@
                     </p>
                 </article>
 
-                <!-- 기사 카드 2 -->
                 <article class="magic-card">
-                    <span class="badge-new" style="background:#3b82f6;">HOT</span>
+                    <span class="badge-new" style="background:#3b82f6;">Return</span>
                     <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&fit=crop" alt="Reunion">
                     <h3>2025 재결합 투어: 브릿팝의 전설이 돌아오다</h3>
                     <p>
@@ -371,9 +333,8 @@
                     </p>
                 </article>
 
-                <!-- 기사 카드 3 -->
                 <article class="magic-card">
-                    <span class="badge-new">NEW</span>
+                    <span class="badge-new">Hit!</span>
                     <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&fit=crop" alt="Definitely Maybe">
                     <h3>Definitely Maybe: 영국 록의 역사를 바꾼 30년</h3>
                     <p>
@@ -382,9 +343,8 @@
                     </p>
                 </article>
 
-                <!-- 기사 카드 4 -->
                 <article class="magic-card" style="border-bottom:none;">
-                    <span class="badge-new" style="background:#e67e22;">HOT</span>
+                    <span class="badge-new" style="background:#e67e22;">LOL</span>
                     <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&fit=crop" alt="Live">
                     <h3>오아시스 라이브: 떼창으로 하나 되는 순간</h3>
                     <p>
@@ -395,7 +355,6 @@
             </div>
         </main>
 
-        <!-- 오른쪽 사이드바: 광고 및 트랙 리스트 -->
         <aside>
             <h2>Ad</h2>
             <div class="ad-box">
@@ -407,12 +366,12 @@
                 <h2>Top Tracks</h2>
                 <ul class="track-list">
                     <li>01. Little by Little</li>
-                    <li>02. Champagne Supernova</li>
-                    <li>03. Don't Look Back in Anger</li>
-                    <li>04. Whatever</li>
+                    <li>02. Wonderwall</li>
+                    <li>03. Champagne Supernova</li>
+                    <li>04. Don't Look Back in Anger</li>
                     <li>05. Live Forever</li>
-                    <li>06. Let There Be Love</li>
-                    <li>07. Hello</li>
+                    <li>06. Supersonic</li>
+                    <li>07. Half the World Away</li>
                 </ul>
             </div>
         </aside>
